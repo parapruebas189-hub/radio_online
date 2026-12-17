@@ -1,0 +1,159 @@
+/* Radio Online: mismo aspecto que TotalPlayer (oscuro y naranja) */
+:root {
+    --fondo: #121212;
+    --lateral: #181818;
+    --tarjeta: #1e1e1e;
+    --tarjeta-encima: #2a2a2a;
+    --acento: #ff9800;
+    --texto: #f2f2f2;
+    --suave: #a0a0a0;
+    --error: #e07070;
+    --tam: 150px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* también en los iconos SVG */
+
+html, body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+body { padding-bottom: 110px; }
+
+.suave { color: var(--suave); }
+
+.cabecera { padding: 22px 24px 6px; }
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca h1 { font-size: 22px; font-weight: 600; margin: 0; }
+.cabecera p { margin: 6px 0 0; font-size: 13px; }
+
+main { padding: 12px 18px 24px; }
+
+/* Emisoras */
+.rejilla {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--tam), 1fr));
+    gap: 12px;
+}
+
+.emisora {
+    background: var(--tarjeta);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: background .15s;
+    width: 100%;
+    color: inherit;
+    font: inherit;
+}
+.emisora:hover, .emisora:focus-visible { background: var(--tarjeta-encima); outline: none; }
+.emisora.actual { border-color: var(--acento); }
+
+.logo {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: #333;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.logo span { font-size: 44px; font-weight: 700; color: var(--suave); }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+
+.nombre {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.marca-http {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .7);
+    color: var(--suave);
+}
+
+.aviso { color: var(--suave); text-align: center; margin: 40px 0; }
+
+/* Barra del reproductor */
+.barra {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--lateral);
+    border-top: 1px solid #2a2a2a;
+    padding: 12px 18px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.info-barra { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo-barra {
+    position: relative;
+    flex: none;
+    width: 56px; height: 56px;
+    border-radius: 6px;
+    background: #333;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.logo-barra span { font-size: 24px; font-weight: 700; color: var(--suave); }
+.logo-barra img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.textos { display: flex; flex-direction: column; min-width: 0; }
+.textos strong, .textos span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.textos strong { font-size: 15px; }
+.textos span { font-size: 13px; margin-top: 2px; }
+#barraEstado.sonando { color: var(--acento); }
+#barraEstado.error { color: var(--error); }
+
+.controles { display: flex; align-items: center; gap: 8px; }
+
+button { font: inherit; }
+.icono, .play {
+    border: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+.icono { width: 40px; height: 40px; background: transparent; color: var(--texto); }
+.icono:hover { background: var(--tarjeta-encima); }
+.icono svg { width: 22px; height: 22px; fill: currentColor; }
+.icono.activo { color: var(--acento); }
+.play { width: 54px; height: 54px; background: var(--acento); color: #000; }
+.play:hover { filter: brightness(1.1); }
+.play svg { width: 26px; height: 26px; fill: currentColor; }
+button:disabled { opacity: .4; cursor: default; }
+
+.volumen { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.volumen input { width: 120px; accent-color: var(--acento); }
+
+/* Móvil */
+@media (max-width: 640px) {
+    :root { --tam: 104px; }
+    .logo span { font-size: 32px; }
+    .nombre { font-size: 12px; }
+    .barra { grid-template-columns: 1fr auto; padding: 10px 12px; }
+    .volumen { display: none; } /* en el móvil, los botones de volumen del teléfono */
+    .logo-barra { width: 46px; height: 46px; }
+    body { padding-bottom: 90px; }
+}

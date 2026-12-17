@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Radio Online</title>
+    <meta name="description" content="Emisoras de radio para escuchar desde el navegador.">
+    <meta name="theme-color" content="#121212">
+    <link rel="icon" type="image/png" href="icono.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="marca">
+            <img src="icono.png" alt="" width="28" height="28">
+            <h1>Radio Online</h1>
+        </div>
+        <p id="resumen" class="suave">Cargando emisoras…</p>
+    </header>
+
+    <main>
+        <ul id="emisoras" class="rejilla" aria-label="Emisoras"></ul>
+        <p id="aviso" class="aviso" hidden></p>
+    </main>
+
+    <!-- Reproductor: la emisora elegida, lo que pasa y los controles -->
+    <footer class="barra" id="barra" hidden>
+        <div class="info-barra">
+            <div class="logo-barra">
+                <span id="barraInicial"></span>
+                <img id="barraLogo" alt="" hidden>
+            </div>
+            <div class="textos">
+                <strong id="barraNombre"></strong>
+                <span id="barraEstado" class="suave">Parada</span>
+            </div>
+        </div>
+        <div class="controles">
+            <button id="anterior" class="icono" title="Emisora anterior" aria-label="Emisora anterior">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+            </button>
+            <button id="play" class="play" title="Escuchar" aria-label="Escuchar">
+                <svg id="iconoPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="iconoStop" viewBox="0 0 24 24" hidden><path d="M7 7h10v10H7z"/></svg>
+            </button>
+            <button id="siguiente" class="icono" title="Emisora siguiente" aria-label="Emisora siguiente">
+                <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+        </div>
+        <div class="volumen">
+            <button id="silencio" class="icono" title="Silenciar" aria-label="Silenciar">
+                <svg id="iconoVol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+                <svg id="iconoMudo" viewBox="0 0 24 24" hidden><path d="M3 9v6h4l5 5V4L7 9H3zm18.7 3-2.3-2.3-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4-2.3-2.3 2.3-2.3-1.4-1.4z"/></svg>
+            </button>
+            <input id="volumen" type="range" min="0" max="100" value="80" aria-label="Volumen">
+        </div>
+    </footer>
+
+    <audio id="audio" preload="none"></audio>
+
+    <!-- Para las emisoras en formato HLS (.m3u8), que no todos los navegadores leen solos -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
