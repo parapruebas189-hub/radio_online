@@ -227,9 +227,14 @@ function estado(texto, clase) {
     e.className = "suave" + (clase ? " " + clase : "");
 }
 
+// Los iconos son SVG, y en SVG la propiedad .hidden no existe: hay que poner o quitar el atributo
+function ver(elemento, visible) {
+    elemento.toggleAttribute("hidden", !visible);
+}
+
 function pintarBoton() {
-    $("iconoPlay").hidden = quiereSonar;
-    $("iconoStop").hidden = !quiereSonar;
+    ver($("iconoPlay"), !quiereSonar);
+    ver($("iconoStop"), quiereSonar);
     $("play").title = quiereSonar ? "Parar" : "Escuchar";
     $("play").setAttribute("aria-label", $("play").title);
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = quiereSonar ? "playing" : "paused";
@@ -252,8 +257,8 @@ volumen.addEventListener("input", () => {
 
 function silenciar(mudo) {
     audio.muted = mudo;
-    $("iconoVol").hidden = mudo;
-    $("iconoMudo").hidden = !mudo;
+    ver($("iconoVol"), !mudo);
+    ver($("iconoMudo"), mudo);
     $("silencio").classList.toggle("activo", mudo);
     $("silencio").title = mudo ? "Quitar el silencio" : "Silenciar";
 }
